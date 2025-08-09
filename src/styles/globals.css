@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  vertical-align: bottom;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+html {
+  background-color: #eaf9fb;
+}
+
+body {
+  background-color: #1c1c1c;
+  color: #eaf9fb;
+}
+
+@keyframes grain-animation {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  17% {
+    transform: translate(-5%, -10%);
+  }
+  33% {
+    transform: translate(3%, -15%);
+  }
+  50% {
+    transform: translate(12%, 9%);
+  }
+  67% {
+    transform: translate(9%, 4%);
+  }
+  83% {
+    transform: translate(-1%, 7%);
+  }
+}
+
+.grain-overlay {
+  will-change: transform;
+  z-index: 999999999;
+  opacity: .8;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  background-size: auto;
+  background-attachment: fixed;
+  width: 200%;
+  height: 200vh;
+  inset: -50% 0% 0% -50%;
+  background-image: url(https://cdn.prod.website-files.com/680244911c3d7d28354cb55b/6847932d898d9e0724ac2cb2_download.png);
+  background-position: 0 0;
+  position: fixed;
+
+  animation: grain-animation 0.5s steps(6) infinite;
+}
+
+.wrapper {
+  min-height: 100svh;
+  width: 100%;
+  overflow: clip;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+}
+
+.section {
+  z-index: 2;
+  perspective: 1000px;
+  height: 100svh;
+  width: 100%;
+  position: relative;
+}
+
+.content {
+  padding-top: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  padding-right: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  padding-bottom: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  padding-left: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  transform-style: preserve-3d;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.logo-distorted {
+  padding: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  width: 100%;
+  height: 100%;
+  margin-top: auto;
+  margin-right: auto;
+  position: absolute;
+  inset: 0;
+}
+
+.fallback-image {
+  visibility: hidden;
+  opacity: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  object-fit: cover;
+  width: 100%;
+  max-width: 100%;
+  vertical-align: middle;
+  display: inline-block;
+  border: 0;
+}
+
+.canvas-distortion {
+  z-index: 3;
+  padding-right: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  padding-left: clamp(1rem, 0.7142857142857143rem + 1.4285714285714286vw, 2rem);
+  background-color: transparent;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0% auto auto 0%;
+  vertical-align: baseline;
+  display: inline-block;
+}
